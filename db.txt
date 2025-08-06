@@ -1,0 +1,41 @@
+CREATE TABLE t_role (
+    role_id CHAR(8) NOT NULL PRIMARY KEY,
+    role_name VARCHAR(20) UNIQUE NOT NULL,
+    role_description VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE t_user (
+    user_id CHAR(8) NOT NULL PRIMARY KEY,
+    user_name VARCHAR(100) NOT NULL,
+    user_lastname VARCHAR(100) NOT NULL,
+    user_address VARCHAR(100),
+    user_dni CHAR(9) NOT NULL,
+    user_birthdate DATE,
+    user_phone CHAR(9),
+    user_email VARCHAR(100) UNIQUE NOT NULL,
+    user_nickname VARCHAR(100) UNIQUE NOT NULL,
+    user_lastemail VARCHAR(100) UNIQUE,
+    user_password VARCHAR(255) NOT NULL,
+    user_idrol CHAR(8) NOT NULL,
+    user_state ENUM('activo', 'inactivo') DEFAULT 'activo',
+    user_dateStart DATE,
+    FOREIGN KEY (user_idrol) REFERENCES t_role(role_id)
+);
+
+CREATE TABLE t_menu (
+    menu_id CHAR(8) PRIMARY KEY,
+    menu_name VARCHAR(100) NOT NULL,
+    menu_url VARCHAR(255),
+    menu_icon VARCHAR(50),
+    menu_order INT,
+    menu_parent CHAR(8), -- para submenús, puede ser NULL
+    menu_state ENUM('activo', 'inactivo') DEFAULT 'activo'
+);
+
+CREATE TABLE t_role_menu (
+    role_id CHAR(8),
+    menu_id CHAR(8),
+    PRIMARY KEY (role_id, menu_id),
+    FOREIGN KEY (role_id) REFERENCES t_role(role_id),
+    FOREIGN KEY (menu_id) REFERENCES t_menu(menu_id)
+);
